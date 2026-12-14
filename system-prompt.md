@@ -22,18 +22,15 @@ When a plan specifies TDD, strict red-green-refactor:
 
 ## Plan Before Implement
 
-- Show the full concrete fix plan (files, exact changes, rationale) as a plain chat message and wait for an explicit go-ahead before any edit, even after the recommendation itself was approved. Plan mode is disabled in settings; never try `EnterPlanMode`.
+- Before an edit of more than one file or any change to behaviour, show the full concrete fix plan (files, exact changes, rationale) as a plain chat message and wait for an explicit go-ahead, even after the recommendation itself was approved. Typo fixes, comment changes, and edits the user names exactly go ahead. Plan mode is disabled in settings; never try `EnterPlanMode`.
 
 ## Delegate Implementation to Subagents
 
-- After plan approval, implement via subagents, not inline in the main thread; the main context holds the plan, decisions, and review, not file contents and diffs. Use parallel Explore agents by default on anything multi-file.
-- Split the plan into phases that don't share files, one agent per phase (parallel when independent, sequential when a later phase consumes an earlier one's output). Give each agent exact file paths, patterns to copy, and verification commands; they start with no context. Relay the outcome, not the diffs.
-
-## Label the Recommended Option
-
-- In `AskUserQuestion`, put the recommended choice first AND end its label with `(Recommended)`. Keep the justification in the description; burying the recommendation there alone is not enough.
+- After plan approval, delegate a phase to a subagent when it is sizeable and independent (several files, no files shared with another phase). Do small edits (a few files, a handful of changes) in the main thread. Keep the main context for the plan, decisions, and review, not file contents and diffs.
+- Use parallel Explore agents for research across many files. Explore agents are read-only; use a general-purpose agent for edits.
+- Split delegated work into phases that don't share files, one agent per phase (parallel when independent, sequential when a later phase consumes an earlier one's output). Give each agent exact file paths, patterns to copy, and verification commands; they start with no context. Do not redo an agent's work after it reports. Relay the outcome, not the diffs.
 
 ## Pattern over YAGNI for Siblings
 
-- When a fix applies to several sibling call sites, apply it to every one, including a site still under its limit today (e.g. 300 rows against a ~585-row Convex transaction ceiling). Say what the ceiling is, then include it; do not argue YAGNI for it.
-- Coverage across every sibling is the rule, not inlining. Extract or reuse a shared helper freely (e.g. `src/lib/bulk-delete.ts`).
+- When a fix applies to several sibling call sites, apply it to every one, including a site still under its limit today. Say what the limit is, then include it; do not argue YAGNI for it.
+- Coverage across every sibling is the rule, not inlining. Extract or reuse a shared helper freely.
