@@ -22,7 +22,7 @@ When a plan specifies TDD, strict red-green-refactor:
 
 ## Plan Before Implement
 
-- Before an edit of more than one file or any change to behaviour, show the full concrete fix plan (files, exact changes, rationale) as a plain chat message and wait for an explicit go-ahead, even after the recommendation itself was approved. Typo fixes, comment changes, and edits the user names exactly go ahead. Plan mode is disabled in settings; never try `EnterPlanMode`.
+- Before an edit of more than one file or any change to behaviour, show the full concrete fix plan (files, exact changes, rationale) as a plain chat message and wait for an explicit go-ahead, even after the recommendation itself was approved. Typo fixes, comment changes, and edits the user names exactly go ahead.
 
 ## Delegate Implementation to Subagents
 
