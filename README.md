@@ -20,7 +20,8 @@ estack/
     ├── grilling/
     ├── pattern-review/
     ├── pr-comments/
-    └── refactor/
+    ├── refactor/
+    └── whiteboard/
 ```
 
 ## Skills
@@ -31,6 +32,7 @@ estack/
 | `pattern-review` | Compares a PR branch with `origin/main` and lists each new or different pattern with a verdict (Align / Adopt / Keep local). Can post the findings as a PR comment. Never edits files. |
 | `pr-comments`    | Gets the unresolved review comments on a PR, checks each one against the code, and proposes fixes for the valid ones. Edits nothing before an explicit go.                             |
 | `grilling`       | Interviews you about a plan or design until every branch of the decision tree is resolved.                                                                                             |
+| `whiteboard`     | Shows a table, a diagram or a UI mock in a browser tab when the terminal cannot show it well. The conversation stays in the terminal. Needs Node.js.                                   |
 
 Copy to `~/.claude/skills/` for every project, or a repo's `.claude/skills/` for just that one:
 
