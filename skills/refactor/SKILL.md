@@ -13,19 +13,16 @@ Workflow position:
 /grilling → implementation → /refactor → (draft a fix plan / apply fixes)
 ```
 
-## Step 1 — Confirm scope (hard gate)
+## Step 1 — Set the scope
 
 1. Compute the default scope as the union of `git diff --name-only main` (committed and uncommitted changes vs `main`) and `git ls-files --others --exclude-standard` (untracked files). `main...HEAD` is wrong here: it drops uncommitted work from a pre-commit review.
 2. Print the file list and total count to the user.
-3. If the user passed natural-language scope as an argument (e.g. "the position CRUD feature"), resolve it directly with Glob/Grep and show the resolved list for confirmation.
-4. Ask the user to **confirm, narrow, or override** the scope.
-5. If the final scope exceeds 30 files, warn and require explicit confirmation before proceeding.
-
-**Hard gate:** do not start Step 2 until the user has confirmed a concrete file list. If the user does not respond with a clear scope, stop and wait.
+3. If the user passed natural-language scope as an argument (e.g. "the position CRUD feature"), search for the matching files and use that list instead. Ask only when the argument can mean different sets of files.
+4. If the scope exceeds 30 files, warn and wait for explicit confirmation, because three subagents each read every file. Otherwise, continue to Step 2.
 
 ## Step 2 — Launch 3 subagents in parallel
 
-After scope is locked, dispatch all three subagents in **a single Agent tool message containing three Agent calls** (so they run concurrently). Use `subagent_type: general-purpose` for each.
+Dispatch all three subagents in **a single Agent tool message containing three Agent calls** (so they run concurrently). Use `subagent_type: general-purpose` for each.
 
 Build each subagent's prompt as `_shared.md` + the dimension file, concatenated verbatim:
 
@@ -38,7 +35,7 @@ Build each subagent's prompt as `_shared.md` + the dimension file, concatenated 
    | Readability (structural)             | `~/.claude/skills/refactor/prompts/readability.md` |
 
 2. Substitute these placeholders in the shared contents:
-   - `<FILE LIST>` → the confirmed scope from Step 1, one path per line.
+   - `<FILE LIST>` → the scope from Step 1, one path per line.
    - `<MEMORY PATH>` → the absolute path to this project's auto-memory `MEMORY.md`, as given in the Memory section of your system prompt.
 3. Pass shared + dimension contents as the `prompt` argument to the Agent call. Do not edit or paraphrase anything else. If you find yourself wanting to add boilerplate at dispatch time, fix the prompt files instead.
 
