@@ -14,8 +14,6 @@ estack/
 │   ├── pr-checks.yml           # Lint, check, test & build on PRs to main
 │   ├── deploy.yml              # Vercel deployment (npm)
 │   └── deploy-pnpm.yml         # Vercel deployment (pnpm)
-├── output-styles/              # Claude Code output styles
-│   └── ste100.md               # ASD-STE100 Simplified Technical English responses
 └── skills/                     # Claude Code custom skills
     ├── grilling/
     ├── pattern-review/
@@ -41,16 +39,6 @@ cp -r skills/refactor ~/.claude/skills/
 ```
 
 Then invoke by name — `/refactor`.
-
-## Output Styles
-
-Copy to `~/.claude/output-styles/`:
-
-```bash
-cp output-styles/ste100.md ~/.claude/output-styles/
-```
-
-Then select with `/output-style ste100`. `ste100` makes responses follow ASD-STE100 Simplified Technical English writing rules.
 
 ## GitHub Workflows
 
