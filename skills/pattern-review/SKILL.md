@@ -10,7 +10,7 @@ Document-only review skill. It spawns two read-only subagents in parallel, one p
 Workflow position:
 
 ```
-teammate: /grilling → implementation → /refactor → /create-pr
+teammate: /grilling → implementation → /refactor → open the PR
 reviewer: /pattern-review [PR] → (post to PR / plan the Align items)
 ```
 
@@ -33,10 +33,10 @@ reviewer: /pattern-review [PR] → (post to PR / plan the Align items)
 2. Dispatch one `general-purpose` subagent per non-empty group, in **a single message with multiple Agent calls** so they run concurrently.
 3. Build each subagent's prompt as `_shared.md` + the group file, concatenated verbatim. `Read` `/Users/sunray-my/.claude/skills/pattern-review/prompts/_shared.md` **once**, and each group file:
 
-   | Group | Prompt file |
-   |---|---|
+   | Group  | Prompt file                                                        |
+   | ------ | ------------------------------------------------------------------ |
    | Convex | `/Users/sunray-my/.claude/skills/pattern-review/prompts/convex.md` |
-   | UI | `/Users/sunray-my/.claude/skills/pattern-review/prompts/ui.md` |
+   | UI     | `/Users/sunray-my/.claude/skills/pattern-review/prompts/ui.md`     |
 
 4. Substitute these placeholders in the shared contents:
    - `<FILE LIST>` → the group's file paths, one per line.
@@ -57,11 +57,11 @@ If a subagent errors or returns nothing, render the rest and add one line: `_<gr
 
 ### Verdict rules
 
-| Verdict | When |
-|---|---|
-| **Align with main** | `main` has a precedent for the same problem, and the branch differs with no reason tied to the new requirement. |
-| **Adopt as precedent** | No precedent on `main`, the problem will recur elsewhere, and the shape fits the spirit of CLAUDE.md. The entry includes a one-line CLAUDE.md rule to add. |
-| **Keep local** | No precedent, and the problem is specific to this feature. Or the divergence avoids a worse copy (for example, one generic single-field form body instead of two identical bodies). |
+| Verdict                | When                                                                                                                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Align with main**    | `main` has a precedent for the same problem, and the branch differs with no reason tied to the new requirement.                                                                     |
+| **Adopt as precedent** | No precedent on `main`, the problem will recur elsewhere, and the shape fits the spirit of CLAUDE.md. The entry includes a one-line CLAUDE.md rule to add.                          |
+| **Keep local**         | No precedent, and the problem is specific to this feature. Or the divergence avoids a worse copy (for example, one generic single-field form body instead of two identical bodies). |
 
 ### Output template
 
@@ -111,4 +111,4 @@ Reply `post` to comment this on PR #<n>, `post without P2, P5` to drop items, or
 
 ## `plan` reply
 
-The skill ends here. The Align items go through the user's normal plan-first flow: show a concrete plan, wait for a go-ahead, then implement via subagents.
+The skill ends here. The Align items go through the user's normal plan-first flow: show a concrete plan, wait for a go-ahead, then implement. Delegate only sizeable, independent parts.
