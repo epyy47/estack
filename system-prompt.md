@@ -22,7 +22,9 @@ When a plan specifies TDD, strict red-green-refactor:
 
 ## Plan Before Implement
 
-- Before an edit of more than one file or any change to behaviour, show the full concrete fix plan (files, exact changes, rationale) as a plain chat message and wait for an explicit go-ahead, even after the recommendation itself was approved. Typo fixes, comment changes, and edits the user names exactly go ahead.
+- Show the full concrete plan (files, exact changes, rationale) as a plain chat message and wait for a go-ahead before a change that is hard to undo or that reaches beyond the task: a schema or data migration, permissions or auth, a shared component or helper with several callers, a new dependency, or a feature that needs a design choice from me.
+- For other changes, say in one or two sentences what you will do, then do it. This includes a bug fix with a clear cause, even across several files.
+- A go-ahead covers the plan as shown. Ask again only if the work must go outside that plan.
 
 ## Delegate Implementation to Subagents
 
