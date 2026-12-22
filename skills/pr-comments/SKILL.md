@@ -11,14 +11,14 @@ Read-only until the user says `go`.
 
 Default: every unresolved review thread on the current branch's PR. The free-text argument narrows it:
 
-| Text | Effect |
-|---|---|
-| `#N` or a PR URL | that PR instead of the current branch's |
-| a `#discussion_r<ID>` URL | that one comment only |
+| Text                                     | Effect                                                                             |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| `#N` or a PR URL                         | that PR instead of the current branch's                                            |
+| a `#discussion_r<ID>` URL                | that one comment only                                                              |
 | a word like `codex`, `greptile`, a login | keep threads whose first comment author login contains the word (case-insensitive) |
-| `P1`, `P2`, `P3` | keep bodies with that badge (Codex: `![P1 Badge]`, Greptile: `<img alt="P1"`) |
-| `latest`, `2 latest` | sort by createdAt, keep the last N |
-| `all` | include resolved threads too |
+| `P1`, `P2`, `P3`                         | keep bodies with that badge (Codex: `![P1 Badge]`, Greptile: `<img alt="P1"`)      |
+| `latest`, `2 latest`                     | sort by createdAt, keep the last N                                                 |
+| `all`                                    | include resolved threads too                                                       |
 
 ```sh
 PR=${PR:-$(gh pr view --json number -q .number)}
@@ -77,8 +77,8 @@ Verdicts: **Legit**, **Not legit**, **Intended**. Qualify a Legit with "lower se
 
 ## After `go`
 
-- Implement through subagents, one per group of files, TDD where the test tiers apply. Run the tests and lint on the changed files only.
-- Do not stage, commit or push. Hand off to `/commit-local`.
+- Make small fixes in the main thread. Delegate a group of fixes only when it covers several files and shares no files with another group. Use TDD where the test tiers apply. Run the tests and lint on the changed files only.
+- Do not stage, commit or push. Tell the user that the changes are ready to commit.
 - `reply`: draft every reply in chat, post only after approval, one per comment:
   `gh api -X POST repos/{owner}/{repo}/pulls/<N>/comments/<ID>/replies -F body=@/tmp/reply-<ID>.md --jq .html_url`
   A reply that cites a SHA needs the push first. Check `git status -sb` and say if the branch is ahead.
