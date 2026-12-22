@@ -31,12 +31,12 @@ reviewer: /pattern-review [PR] → (post to PR / plan the Align items)
    - **UI**: paths under `src/routes/` or `src/lib/`.
    - Any other path (docs, config, tests outside those trees) goes to the group whose files it sits closest to. If unclear, put it in UI.
 2. Dispatch one `general-purpose` subagent per non-empty group, in **a single message with multiple Agent calls** so they run concurrently.
-3. Build each subagent's prompt as `_shared.md` + the group file, concatenated verbatim. `Read` `/Users/sunray-my/.claude/skills/pattern-review/prompts/_shared.md` **once**, and each group file:
+3. Build each subagent's prompt as `_shared.md` + the group file, concatenated verbatim. `Read` `~/.claude/skills/pattern-review/prompts/_shared.md` **once**, and each group file:
 
-   | Group  | Prompt file                                                        |
-   | ------ | ------------------------------------------------------------------ |
-   | Convex | `/Users/sunray-my/.claude/skills/pattern-review/prompts/convex.md` |
-   | UI     | `/Users/sunray-my/.claude/skills/pattern-review/prompts/ui.md`     |
+   | Group  | Prompt file                                         |
+   | ------ | --------------------------------------------------- |
+   | Convex | `~/.claude/skills/pattern-review/prompts/convex.md` |
+   | UI     | `~/.claude/skills/pattern-review/prompts/ui.md`     |
 
 4. Substitute these placeholders in the shared contents:
    - `<FILE LIST>` → the group's file paths, one per line.

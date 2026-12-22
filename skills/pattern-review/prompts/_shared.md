@@ -6,7 +6,7 @@ Tools forbidden: `Edit`, `Write`, `NotebookEdit`, and any `Bash` invocation of `
 
 Before you begin, read these files for project-wide rules and prior user feedback:
 
-- `/Users/sunray-my/.claude/CLAUDE.md`
+- `~/.claude/CLAUDE.md`
 - `<PROJECT ROOT>/CLAUDE.md`, plus every nested `CLAUDE.md` in the directories of the in-scope files (e.g. `src/convex/CLAUDE.md` when Convex files are in scope).
 - `<MEMORY PATH>`, plus any linked memory file whose title looks relevant to your group.
 
